@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Генератор Контента</title>
+    <!-- Подключаем стили Bootstrap 5 -->
+    <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="/">AI Сервис</a>
+            <div class="navbar-nav ms-auto">
+                {% if user.is_authenticated %}
+                    <span class="nav-link text-warning">Токены: {{ user.balance_tokens }}</span>
+                    <a class="nav-item nav-link" href="{% url 'dashboard' %}">Кабинет</a>
+                    <a class="nav-item nav-link text-danger" href="{% url 'logout' %}">Выйти</a>
+                {% else %}
+                    <a class="nav-item nav-link" href="{% url 'login' %}">Войти</a>
+                    <a class="nav-item nav-link btn btn-outline-light btn-sm text-white px-3 ms-2" href="{% url 'register' %}">Регистрация</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        <div class="text-center my-5">
+            <h1>Добро пожаловать в AI Генератор!</h1>
+            <p class="lead">Создавайте продающие тексты для бизнеса за секунды.</p>
+        </div>
+        {% endblock %}
+    </div>
+
+</body>
+</html>
